@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstantDesign — Dashboard</title>
+<script>(function(){try{var t=localStorage.getItem('id-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.replay{font-family:var(--mono);font-size:10.5px;color:var(--text-3);border:1px solid var(--line);border-radius:8px;padding:7px 11px;transition:.15s}
+.replay:hover{border-color:var(--text-3);color:var(--text-2)}
+.un-status{font-family:var(--mono);font-size:10px;margin-top:6px}
+.un-status.appr{color:var(--warn)}.un-status.sch{color:var(--agent-ink)}.un-status.pub{color:var(--good)}.un-status.draft,.un-status.skip{color:var(--text-3)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="sidebar"></aside>
+
+  <main class="main" data-screen-label="Dashboard">
+    <div class="topbar">
+      <div class="tb-l"><div class="hi">Good morning, Maya</div><div class="date">FRIDAY · JUNE 14 · WEEK 24</div></div>
+      <div class="tb-r" id="tbr"></div>
+    </div>
+
+    <div class="content">
+
+      <div class="banner">
+        <div class="bi"><div class="n"></div></div>
+        <div class="bt"><b id="bannerLead">I drafted your week — 3 posts need your approval.</b><small>Once you approve, I schedule and publish them automatically. Everything else is handled.</small></div>
+        <div class="b-act"><button class="replay" onclick="replay()">↻ replay demo</button></div>
+      </div>
+
+      <div class="sec-h"><h2>Needs your approval</h2><span class="ct" id="queueCount">3</span><span class="all" onclick="batchApprove()">batch approve all →</span></div>
+
+      <div class="queue" id="queue"></div>
+
+      <div class="caughtup" id="caughtup">
+        <div class="cu-core"><div class="ring"></div><div class="ring2"></div><div class="n"></div></div>
+        <b>You're all caught up.</b>
+        <p>Everything's approved and scheduled. I'll keep drafting next week and ping you when something needs a look.</p>
+        <button class="b b-ghost" style="margin-top:16px" onclick="replay()">↻ Replay the demo</button>
+      </div>
+
+      <div class="cols">
+        <div class="panel">
+          <div class="sec-h" style="margin-bottom:6px"><h2>Agent activity</h2></div>
+          <div class="feed" id="feed"></div>
+          <div class="feed-live"><span class="blip"></span>LIVE · AGENT WORKING IN THE BACKGROUND</div>
+        </div>
+
+        <div class="panel">
+          <div class="sec-h" style="margin-bottom:14px"><h2>This week</h2><span class="all"><a href="performance.html">full report →</a></span></div>
+          <div class="kpis">
+            <div class="kpi"><div class="kv">7</div><div class="kl">Posts published</div><div class="kd">↑ on schedule</div></div>
+            <div class="kpi"><div class="kv">9.4k</div><div class="kl">Reach</div><div class="kd">↑ 18% vs last wk</div></div>
+            <div class="kpi"><div class="kv">5.8%</div><div class="kl">Engagement rate</div><div class="kd">↑ 0.9 pts</div></div>
+            <div class="kpi"><div class="kv">+126</div><div class="kl">New followers</div><div class="kd">↑ best week yet</div></div>
+          </div>
+          <div class="spark">
+            <div class="bar" style="height:38%"></div><div class="bar" style="height:52%"></div><div class="bar" style="height:44%"></div><div class="bar" style="height:66%"></div><div class="bar" style="height:58%"></div><div class="bar hi" style="height:88%"></div><div class="bar hi" style="height:74%"></div>
+          </div>
+          <div class="spark-l"><span>MON</span><span>SUN</span></div>
+        </div>
+      </div>
+
+      <div class="sec-h"><h2>Up next · scheduled</h2><span class="all"><a href="calendar.html">open calendar →</a></span></div>
+      <div class="upnext" id="upnext"></div>
+
+    </div>
+  </main>
+</div>
+
+<script src="state.js"></script>
+<script src="shell.js"></script>
+<script>
+IDBoot('dashboard');
+document.getElementById('tbr').innerHTML = themeToggleHTML() + '<div class="avatar">M</div>';
+syncThemeToggle();
+
+const STAT = {
+  'needs-approval':{cls:'appr', label:'⧗ AWAITING APPROVAL'},
+  'scheduled':{cls:'sch', label:'✓ SCHEDULED'},
+  'published':{cls:'pub', label:'↑ PUBLISHED'},
+  'skipped':{cls:'skip', label:'✕ SKIPPED — REDRAFTING'},
+};
+
+function renderQueue(){
+  var pending = IDState.pending();
+  var q = document.getElementById('queue');
+  q.innerHTML = pending.map(function(p){
+    var d = p.directions[p.sel||0] || p.directions[0];
+    return '<div class="appr" data-item data-id="'+p.id+'">'+
+      '<a class="thumb" href="composer.html?id='+p.id+'" style="background:'+p.grad+'"><div class="k">'+p.kicker+'</div><div class="h">'+p.thumbBig+'</div></a>'+
+      '<div class="ainfo">'+
+        '<div class="meta"><span class="tag plat">'+p.plat+'</span><span class="tag">'+p.format+'</span><span class="tag time">'+p.day+' · '+p.time+'</span></div>'+
+        '<div class="ttl">"'+p.title+'"</div>'+
+        '<div class="cap">'+p.cap+'</div>'+
+        '<a class="opts-link" href="composer.html?id='+p.id+'">Picked the strongest of <span>'+p.directions.length+' directions</span> · tap to compare</a>'+
+      '</div>'+
+      '<div class="aact"><button class="b b-app" onclick="approve(\''+p.id+'\')">Approve &amp; schedule</button><div class="b-row"><a class="b b-min" href="composer.html?id='+p.id+'">Edit</a><button class="b b-min" onclick="skip(\''+p.id+'\')">Skip</button></div></div>'+
+    '</div>';
+  }).join('');
+}
+
+function renderFeed(){
+  document.getElementById('feed').innerHTML = IDState.events().map(function(e){
+    return '<div class="fitem"><div class="fi '+e.cls+'">'+e.icon+'</div><div class="fb">'+e.html+'<span class="ft">'+e.t+'</span></div></div>';
+  }).join('');
+}
+
+function renderUpNext(){
+  var posts = IDState.posts();
+  var cards = posts.map(function(p){
+    var s = STAT[p.status] || STAT['needs-approval'];
+    var d = p.directions[p.sel||0] || p.directions[0];
+    return '<div class="unc"><a href="composer.html?id='+p.id+'"><div class="uimg" style="background:'+p.grad+'"><div class="uk">'+p.thumbBig+'</div></div></a>'+
+      '<div class="ub"><div class="uday">'+p.day.toUpperCase()+' · '+p.time.toUpperCase()+'</div><div class="un">'+d.sub.split(' · ')[0]+'</div>'+
+      '<div class="un-status '+s.cls+'">'+s.label+'</div></div></div>';
+  }).join('');
+  cards += '<div class="unc"><div class="uimg" style="background:linear-gradient(150deg,#3a1808,#F2A24B)"><div class="uk">Meet the maker.</div></div><div class="ub"><div class="uday">SAT · 10:00AM</div><div class="un">Cafe culture feature</div><div class="un-status draft">✎ DRAFTING…</div></div></div>';
+  document.getElementById('upnext').innerHTML = cards;
+}
+
+function updateChrome(){
+  var n = IDState.pendingCount();
+  var cc = document.getElementById('queueCount');
+  var ss = document.getElementById('sideStatus');
+  var scheduled = IDState.posts().filter(function(p){return p.status==='scheduled';}).length;
+  if(n<=0){
+    cc.style.display='none';
+    document.getElementById('caughtup').classList.add('show');
+    document.getElementById('bannerLead').textContent = "You're all set for the week — everything's approved.";
+    if(ss) ss.textContent='● WORKING · ALL CLEAR';
+  }else{
+    cc.style.display='';
+    cc.textContent=n;
+    document.getElementById('caughtup').classList.remove('show');
+    document.getElementById('bannerLead').textContent = 'I drafted your week — '+n+' post'+(n>1?'s':'')+' need'+(n>1?'':'s')+' your approval.';
+    if(ss) ss.textContent='● WORKING · '+n+' PENDING';
+  }
+}
+
+function refresh(){ renderQueue(); renderFeed(); renderUpNext(); updateChrome(); }
+
+function approve(id){
+  IDState.approve(id);
+  var card=document.querySelector('.appr[data-id="'+id+'"]');
+  renderFeed(); updateChrome(); renderUpNext();
+  if(card){ card.classList.add('gone'); setTimeout(renderQueue,330); } else renderQueue();
+}
+function skip(id){
+  IDState.skip(id);
+  var card=document.querySelector('.appr[data-id="'+id+'"]');
+  renderFeed(); updateChrome(); renderUpNext();
+  if(card){ card.classList.add('gone'); setTimeout(renderQueue,330); } else renderQueue();
+}
+function batchApprove(){
+  var pending=IDState.pending().slice();
+  pending.forEach(function(p,i){ setTimeout(function(){ approve(p.id); }, i*220); });
+}
+function replay(){ IDState.reset(); document.getElementById('queueCount').style.display=''; mountSidebar('dashboard'); refresh(); }
+
+refresh();
+</script>
+</body>
+</html>

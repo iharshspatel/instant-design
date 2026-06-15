@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstantDesign — Connections</title>
+<script>(function(){try{var t=localStorage.getItem('id-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.crow{display:grid;grid-template-columns:42px 1fr auto auto;gap:14px;align-items:center;padding:15px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--raised);box-shadow:var(--shadow);margin-bottom:10px}
+.crow .cico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;color:#fff;font-family:var(--disp);font-weight:700;font-size:15px}
+.crow .cnm b{font-size:14px;font-weight:600;display:block}
+.crow .cnm small{font-family:var(--mono);font-size:11px;color:var(--text-3)}
+.scopes{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.scope{font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;padding:4px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:5px}
+.scope.read{background:var(--good-soft);color:var(--good)}
+.scope.pub{background:var(--agent-soft);color:var(--agent-ink);border:1px solid var(--agent-bd)}
+.scope.off{background:var(--surface);color:var(--text-3);border:1px dashed var(--line)}
+.cstatus{font-family:var(--mono);font-size:10px;display:flex;align-items:center;gap:6px;color:var(--good);min-width:120px;justify-content:flex-end}
+.cstatus .blip{width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good)}
+.cstatus.dim{color:var(--text-3)}.cstatus.dim .blip{background:var(--text-3);box-shadow:none}
+.cbtn{font-family:var(--mono);font-size:11px;padding:8px 13px;border:1px solid var(--line);border-radius:8px;color:var(--text-2);transition:.15s;white-space:nowrap}
+.cbtn:hover{border-color:var(--text-3);color:var(--text)}
+.cbtn.connect{background:var(--agent);color:#fff;border-color:var(--agent);font-weight:500}
+.cbtn.connect:hover{box-shadow:0 5px 16px var(--agent-glow)}
+.trust{display:flex;gap:13px;padding:16px 18px;border:1px solid var(--good);background:var(--good-soft);border-radius:var(--r);margin-bottom:26px}
+.trust .ti{flex:0 0 22px;color:var(--good);font-size:17px}
+.trust p{font-size:13px;color:var(--text);line-height:1.55}.trust p b{font-weight:600}.trust p small{display:block;color:var(--text-2);margin-top:3px;font-size:12.5px}
+@media(max-width:760px){.crow{grid-template-columns:42px 1fr;gap:10px}.scopes,.cstatus{justify-content:flex-start;grid-column:2}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="sidebar"></aside>
+
+  <main class="main" data-screen-label="Connections">
+    <div class="topbar">
+      <div class="tb-l"><div class="hi">Connections</div><div class="date">6 CONNECTED · LAST SYNC 4 MIN AGO</div></div>
+      <div class="tb-r" id="tbr"></div>
+    </div>
+
+    <div class="content narrow">
+      <div class="trust">
+        <span class="ti">🔒</span>
+        <p><b>I only read until you say otherwise.</b><small>Everything below is read-only — I study your voice, products and pricing, but I can't post anywhere until you grant publish access. You'll do that the first time you approve a post.</small></p>
+      </div>
+
+      <div class="sec-h"><h2>Website</h2></div>
+      <div class="crow">
+        <div class="cico" style="background:linear-gradient(135deg,#6e2a10,#E86A3C)">e</div>
+        <div class="cnm"><b>ember.coffee</b><small>homepage · menu · about · 24 pages</small></div>
+        <div class="scopes"><span class="scope read">✓ read</span></div>
+        <div class="cstatus"><span class="blip"></span>SYNCED 4M AGO</div>
+      </div>
+
+      <div class="sec-h" style="margin-top:26px"><h2>Social — voice &amp; audience</h2></div>
+      <div class="crow">
+        <div class="cico" style="background:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">IG</div>
+        <div class="cnm"><b>Instagram</b><small>@ember.coffee · 8.2k followers</small></div>
+        <div class="scopes"><span class="scope read">✓ read</span><span class="scope pub">✓ publish</span></div>
+        <div class="cstatus"><span class="blip"></span>FULL ACCESS</div>
+      </div>
+      <div class="crow">
+        <div class="cico" style="background:#0A0A0A;border:1px solid #2a2a2a">X</div>
+        <div class="cnm"><b>X / Twitter</b><small>@embercoffee · 3.4k followers</small></div>
+        <div class="scopes"><span class="scope read">✓ read</span><span class="scope off">publish off</span></div>
+        <div class="cstatus dim"><span class="blip"></span>READ ONLY</div>
+      </div>
+      <div class="crow">
+        <div class="cico" style="background:#0077B5">in</div>
+        <div class="cnm"><b>LinkedIn</b><small>Not connected</small></div>
+        <div class="scopes"></div>
+        <button class="cbtn connect">Connect</button>
+      </div>
+      <div class="crow">
+        <div class="cico" style="background:#000">tk</div>
+        <div class="cnm"><b>TikTok</b><small>Not connected</small></div>
+        <div class="scopes"></div>
+        <button class="cbtn connect">Connect</button>
+      </div>
+
+      <div class="sec-h" style="margin-top:26px"><h2>Store — products, pricing &amp; positioning</h2></div>
+      <div class="crow">
+        <div class="cico" style="background:#95BF47">S</div>
+        <div class="cnm"><b>Shopify</b><small>ember.myshopify.com · 18 products</small></div>
+        <div class="scopes"><span class="scope read">✓ read</span></div>
+        <div class="cstatus"><span class="blip"></span>SYNCS HOURLY</div>
+      </div>
+      <div class="crow">
+        <div class="cico" style="background:#7F54B3">Wc</div>
+        <div class="cnm"><b>WooCommerce</b><small>Not connected</small></div>
+        <div class="scopes"></div>
+        <button class="cbtn connect">Connect</button>
+      </div>
+
+      <div class="callout" style="margin-top:26px">
+        <span class="ci">◆</span>
+        <p><b>Why publish access is separate.</b> I ask for the lightest possible access to learn your brand, and only request permission to post when there's a real post waiting for your approval — so the biggest ask always comes with something concrete in hand.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="shell.js"></script>
+<script>
+IDBoot('connections');
+document.getElementById('tbr').innerHTML = themeToggleHTML() + '<div class="avatar">M</div>';
+syncThemeToggle();
+document.querySelectorAll('.cbtn.connect').forEach(function(b){
+  b.onclick=function(){ b.textContent='Connecting…'; setTimeout(function(){ b.outerHTML='<div class="cstatus"><span class="blip"></span>CONNECTED</div>'; },900); };
+});
+</script>
+</body>
+</html>

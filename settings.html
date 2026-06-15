@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstantDesign — Settings</title>
+<script>(function(){try{var t=localStorage.getItem('id-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.optgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.opt{display:flex;flex-direction:column;gap:8px;padding:15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);transition:.16s;text-align:left;cursor:pointer}
+.opt:hover{background:var(--hover)}
+.opt.on{border-color:var(--agent);background:var(--agent-soft)}
+.opt .otop{display:flex;align-items:center;gap:10px}
+.opt .rb{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);flex:0 0 16px;display:grid;place-items:center}
+.opt.on .rb{border-color:var(--agent)}.opt.on .rb::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--agent)}
+.opt b{font-size:13.5px;font-weight:550}
+.opt small{font-size:12px;color:var(--text-3);line-height:1.45}
+.setrow{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line-soft)}
+.setrow:last-child{border:0}
+.setrow .sl b{font-size:13.5px;font-weight:500;display:block}.setrow .sl small{font-size:12px;color:var(--text-3)}
+.setrow .sr{margin-left:auto}
+.goalpills{display:flex;gap:9px;flex-wrap:wrap}
+.gpill{padding:9px 15px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--text-2);background:var(--surface);transition:.15s;cursor:pointer}
+.gpill:hover{border-color:var(--text-3)}
+.gpill.on{border-color:var(--agent);background:var(--agent-soft);color:var(--agent-ink);font-weight:500}
+.profile{display:flex;align-items:center;gap:16px}
+.profile .pav{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--ember),var(--ember-2));display:grid;place-items:center;color:#fff;font-family:var(--disp);font-weight:600;font-size:22px}
+.danger b{color:var(--warn)}
+@media(max-width:760px){.optgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="sidebar"></aside>
+
+  <main class="main" data-screen-label="Settings">
+    <div class="topbar">
+      <div class="tb-l"><div class="hi">Settings</div><div class="date">EMBER COFFEE · MAYA'S WORKSPACE</div></div>
+      <div class="tb-r" id="tbr"></div>
+    </div>
+
+    <div class="content narrow">
+
+      <div class="sec-h"><h2>Your account</h2></div>
+      <div class="card" style="margin-bottom:26px">
+        <div class="profile">
+          <div class="pav">M</div>
+          <div style="flex:1">
+            <div style="font-family:var(--disp);font-size:16px;font-weight:600">Maya Okonkwo</div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text-3);margin-top:2px">maya@ember.coffee · Owner</div>
+          </div>
+          <button class="b b-ghost">Edit profile</button>
+        </div>
+      </div>
+
+      <div class="sec-h"><h2>How much rope the agent gets</h2><span class="ct agent">core setting</span></div>
+      <div class="card" style="margin-bottom:26px">
+        <div class="optgrid" id="approveOpts">
+          <button class="opt on" data-opt><div class="otop"><div class="rb"></div><b>Approve each</b></div><small>I draft &amp; schedule, you tap approve, then it goes live automatically.</small></button>
+          <button class="opt" data-opt><div class="otop"><div class="rb"></div><b>Weekly batch</b></div><small>I queue the week — you approve the whole thing in one sitting.</small></button>
+          <button class="opt" data-opt><div class="otop"><div class="rb"></div><b>Full autopilot</b></div><small>I post on my own and you step in only when you want to.</small></button>
+        </div>
+        <div class="callout" style="margin-top:16px"><span class="ci">◆</span><p>This reshapes your dashboard. On <b>weekly batch</b> you'll see one "Approve this week" action instead of per-post cards. You can change it anytime.</p></div>
+      </div>
+
+      <div class="sec-h"><h2>Primary goal</h2></div>
+      <div class="card" style="margin-bottom:26px">
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:14px;line-height:1.5">Shapes every idea the agent brings you. Pick the one that matters most right now.</p>
+        <div class="goalpills" id="goals">
+          <button class="gpill on" data-goal>Grow awareness</button>
+          <button class="gpill" data-goal>Drive sales</button>
+          <button class="gpill" data-goal>Build community</button>
+          <button class="gpill" data-goal>Boost engagement</button>
+        </div>
+      </div>
+
+      <div class="sec-h"><h2>Guardrails</h2></div>
+      <div class="card" style="margin-bottom:26px">
+        <div class="field" style="margin:0"><label>Things I should never do</label>
+          <textarea class="inp" placeholder="e.g. never claim &quot;best in the world&quot;, no politics, avoid &quot;cheap&quot;">Never claim "best in the world". No politics. Avoid the word "cheap" — say "everyday".</textarea>
+        </div>
+        <p style="font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:10px">These sync to your <a href="brand-brain.html" style="color:var(--agent-ink);text-decoration:underline">Brand Brain</a> guardrails.</p>
+      </div>
+
+      <div class="sec-h"><h2>Notifications</h2></div>
+      <div class="card" style="margin-bottom:26px">
+        <div class="setrow"><div class="sl"><b>Posts need approval</b><small>When I've drafted something for your call</small></div><div class="sr"><div class="tgl on" onclick="this.classList.toggle('on')"></div></div></div>
+        <div class="setrow"><div class="sl"><b>Published confirmations</b><small>A ping each time a post goes live</small></div><div class="sr"><div class="tgl on" onclick="this.classList.toggle('on')"></div></div></div>
+        <div class="setrow"><div class="sl"><b>Weekly performance digest</b><small>Every Monday morning, what worked</small></div><div class="sr"><div class="tgl on" onclick="this.classList.toggle('on')"></div></div></div>
+        <div class="setrow"><div class="sl"><b>Brand Brain updates</b><small>When I learn something new about your brand</small></div><div class="sr"><div class="tgl" onclick="this.classList.toggle('on')"></div></div></div>
+      </div>
+
+      <div class="sec-h"><h2>Plan &amp; billing</h2></div>
+      <div class="card" style="margin-bottom:26px">
+        <div class="setrow"><div class="sl"><b>Studio plan</b><small>Unlimited posts · 4 channels · 1 brand</small></div><div class="sr" style="font-family:var(--mono);font-size:13px;color:var(--text-2)">$49 / mo</div></div>
+        <div class="setrow"><div class="sl"><b>Next renewal</b><small>Visa ending 4242</small></div><div class="sr" style="font-family:var(--mono);font-size:12px;color:var(--text-3)">Jul 14, 2026</div></div>
+        <div style="margin-top:14px"><button class="b b-ghost">Manage billing</button></div>
+      </div>
+
+      <div class="sec-h"><h2 class="danger">Danger zone</h2></div>
+      <div class="card">
+        <div class="setrow"><div class="sl"><b>Pause the agent</b><small>I stop drafting and posting until you resume</small></div><div class="sr"><button class="b b-ghost">Pause</button></div></div>
+        <div class="setrow"><div class="sl danger"><b>Delete workspace</b><small>Removes your Brand Brain and all scheduled posts</small></div><div class="sr"><button class="b b-ghost" style="color:var(--warn);border-color:var(--warn)">Delete</button></div></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="shell.js"></script>
+<script>
+IDBoot('settings');
+document.getElementById('tbr').innerHTML = themeToggleHTML() + '<div class="avatar">M</div>';
+syncThemeToggle();
+document.querySelectorAll('#approveOpts [data-opt]').forEach(function(o){o.onclick=function(){document.querySelectorAll('#approveOpts [data-opt]').forEach(function(x){x.classList.remove('on');});o.classList.add('on');};});
+document.querySelectorAll('#goals [data-goal]').forEach(function(o){o.onclick=function(){document.querySelectorAll('#goals [data-goal]').forEach(function(x){x.classList.remove('on');});o.classList.add('on');};});
+</script>
+</body>
+</html>

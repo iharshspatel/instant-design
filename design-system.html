@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstantDesign — Design System</title>
+<script>(function(){try{var t=localStorage.getItem('id-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+body{overflow:auto}
+.ds-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;border-bottom:1px solid var(--line-soft);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.ds-top .l{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-weight:600;font-size:15px}
+.ds-top .r{display:flex;align-items:center;gap:14px}
+.ds-wrap{max-width:1080px;margin:0 auto;padding:0 40px 100px}
+.ds-hero{padding:56px 0 40px;border-bottom:1px solid var(--line-soft);margin-bottom:48px}
+.ds-hero .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--agent-ink);margin-bottom:16px}
+.ds-hero h1{font-family:var(--disp);font-size:42px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:16px}
+.ds-hero p{font-size:16px;color:var(--text-2);line-height:1.6;max-width:64ch}
+.ds-sec{margin-bottom:64px}
+.ds-sec>.h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.ds-sec>.h .num{font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.ds-sec>.h h2{font-family:var(--disp);font-size:24px;font-weight:600;letter-spacing:-.01em}
+.ds-sec>.lead{font-size:14px;color:var(--text-2);line-height:1.6;max-width:62ch;margin-bottom:26px}
+.ds-sub{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin:32px 0 16px}
+
+/* three-layer thesis */
+.thesis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:10px}
+.tl{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--raised);box-shadow:var(--shadow)}
+.tl .dotrow{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.tl .bigsw{width:30px;height:30px;border-radius:8px}
+.tl .tag2{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.tl h3{font-family:var(--disp);font-size:17px;font-weight:600;margin-bottom:7px}
+.tl p{font-size:13px;color:var(--text-2);line-height:1.55}
+
+/* swatches */
+.swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.swc{border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--raised)}
+.swc .cap{height:62px}
+.swc .meta{padding:9px 11px}
+.swc .meta b{font-size:12px;font-weight:500;display:block}
+.swc .meta code{font-family:var(--mono);font-size:10.5px;color:var(--text-3)}
+
+/* type scale */
+.typerow{display:flex;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+.typerow:last-child{border:0}
+.typerow .spec{font-family:var(--mono);font-size:10.5px;color:var(--text-3);flex:0 0 150px;line-height:1.5}
+.typerow .samp{flex:1}
+
+/* core demos */
+.coredemo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cd{border:1px solid var(--line);border-radius:var(--r);padding:26px 18px;background:var(--raised);text-align:center;box-shadow:var(--shadow)}
+.cd .stage{height:120px;display:grid;place-items:center;margin-bottom:14px}
+.cd .nm{font-family:var(--disp);font-size:14px;font-weight:600}
+.cd .ds{font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:4px}
+.dcore{position:relative;width:104px;height:104px;display:grid;place-items:center}
+.dcore .orbit{position:absolute;border-radius:50%;border:1px solid var(--line)}
+.dcore .o1{inset:8px}.dcore .o2{inset:30px}
+.dcore .scan{position:absolute;inset:8px;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--agent);animation:spin 2.2s linear infinite}
+.dcore .scan2{position:absolute;inset:30px;border-radius:50%;border:1.5px solid transparent;border-bottom-color:var(--agent-dim);animation:spin 3.4s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dcore .nuc{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#aeb6ff,var(--agent) 55%,var(--agent-dim));box-shadow:0 0 36px var(--agent-glow);animation:pulse 1.5s ease-in-out infinite}
+.dcore.idle .nuc{width:18px;height:18px;animation:idle 3.2s ease-in-out infinite}
+.dcore.idle .ring{position:absolute;inset:30px;border-radius:50%;border:1.5px solid var(--agent);opacity:.4}
+.dcore.done .nuc{background:radial-gradient(circle at 38% 32%,#9affd0,var(--good) 55%,#149b6e);box-shadow:0 0 36px var(--good-soft)}
+.dcore.done .scan{border-top-color:var(--good);animation-play-state:paused}
+.dcore.done .scan2{display:none}
+
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.specbox{border:1px solid var(--line);border-radius:var(--r-sm);padding:16px;background:var(--raised)}
+.specbox .demo{height:54px;display:grid;place-items:center;margin-bottom:12px}
+.specbox code{font-family:var(--mono);font-size:11px;color:var(--text-3);display:block}
+.specbox b{font-size:12px;font-weight:500;display:block;margin-bottom:3px}
+.demo-box{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--raised);box-shadow:var(--shadow)}
+.compcard{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--raised);box-shadow:var(--shadow);margin-bottom:16px}
+.compcard .clabel{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:16px}
+@media(max-width:820px){.thesis,.coredemo{grid-template-columns:1fr}.ds-wrap,.ds-top{padding-left:24px;padding-right:24px}}
+</style>
+</head>
+<body>
+<div class="ds-top">
+  <a class="l" href="dashboard.html"><div class="coredot"><div class="ring"></div><div class="core"></div></div>InstantDesign · Design System</a>
+  <div class="r" id="dsr"></div>
+</div>
+
+<div class="ds-wrap">
+  <div class="ds-hero">
+    <div class="eyebrow">Design System · v1.0</div>
+    <h1>An AI teammate,<br>not a tool.</h1>
+    <p>InstantDesign manages a brand's social like an employee would. The interface stays calm and confident so the agent — and the brand's own content — can take center stage. This is the system that keeps every screen feeling like one product.</p>
+  </div>
+
+  <!-- 01 — color thesis -->
+  <section class="ds-sec">
+    <div class="h"><span class="num">01</span><h2>The one rule — contained color</h2></div>
+    <p class="lead">Three layers, three jobs. Because the chrome is neutral, every customer's brand looks right inside the same product, and the agent's iris always reads as "the AI."</p>
+    <div class="thesis">
+      <div class="tl">
+        <div class="dotrow"><div class="bigsw" style="background:var(--surface);border:1px solid var(--line)"></div><span class="tag2">Layer 1</span></div>
+        <h3>Chrome = neutral</h3>
+        <p>The product's own UI is near-grayscale. Almost no color of its own — it's the quiet stage everything else performs on.</p>
+      </div>
+      <div class="tl">
+        <div class="dotrow"><div class="bigsw" style="background:var(--agent)"></div><span class="tag2">Layer 2</span></div>
+        <h3>Agent = iris</h3>
+        <p>One accent, reserved <em>exclusively</em> for the AI — its core, thinking states, telemetry, primary buttons. Iris means "the agent." Nothing else uses it.</p>
+      </div>
+      <div class="tl">
+        <div class="dotrow"><div class="bigsw" style="background:var(--ember)"></div><span class="tag2">Layer 3</span></div>
+        <h3>Brand = ember</h3>
+        <p>The customer's brand color appears <em>only</em> inside content previews — post mockups, thumbnails, swatches. Never in the chrome.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — colors -->
+  <section class="ds-sec">
+    <div class="h"><span class="num">02</span><h2>Color tokens</h2></div>
+    <p class="lead">Every value ships in both light and dark. Toggle the theme above to see the full set shift.</p>
+
+    <div class="ds-sub">Chrome — surfaces &amp; text</div>
+    <div class="swgrid">
+      <div class="swc"><div class="cap" style="background:var(--bg)"></div><div class="meta"><b>Background</b><code>--bg</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--surface)"></div><div class="meta"><b>Surface</b><code>--surface</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--hover)"></div><div class="meta"><b>Hover</b><code>--hover</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--line)"></div><div class="meta"><b>Line</b><code>--line</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--text)"></div><div class="meta"><b>Text</b><code>--text</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--text-2)"></div><div class="meta"><b>Text 2</b><code>--text-2</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--text-3)"></div><div class="meta"><b>Text 3</b><code>--text-3</code></div></div>
+    </div>
+
+    <div class="ds-sub">Agent — iris (the AI only)</div>
+    <div class="swgrid">
+      <div class="swc"><div class="cap" style="background:var(--agent)"></div><div class="meta"><b>Agent</b><code>--agent · #5D69F0</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--agent-ink)"></div><div class="meta"><b>Agent ink</b><code>--agent-ink</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--agent-bd)"></div><div class="meta"><b>Agent border</b><code>--agent-bd</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--agent-soft)"></div><div class="meta"><b>Agent soft</b><code>--agent-soft</code></div></div>
+    </div>
+
+    <div class="ds-sub">Brand — ember (content previews only)</div>
+    <div class="swgrid">
+      <div class="swc"><div class="cap" style="background:var(--ember)"></div><div class="meta"><b>Ember</b><code>--ember · #E86A3C</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--ember-2)"></div><div class="meta"><b>Ember 2</b><code>--ember-2</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--ember-soft)"></div><div class="meta"><b>Ember soft</b><code>--ember-soft</code></div></div>
+    </div>
+
+    <div class="ds-sub">Semantic</div>
+    <div class="swgrid">
+      <div class="swc"><div class="cap" style="background:var(--good)"></div><div class="meta"><b>Good · published</b><code>--good</code></div></div>
+      <div class="swc"><div class="cap" style="background:var(--warn)"></div><div class="meta"><b>Warn · needs approval</b><code>--warn</code></div></div>
+    </div>
+  </section>
+
+  <!-- 03 — type -->
+  <section class="ds-sec">
+    <div class="h"><span class="num">03</span><h2>Typography</h2></div>
+    <p class="lead">Three families, each with a job. The mono utility layer is what makes the product read as an <em>agent</em> rather than a dashboard — use it for all metadata, eyebrows, and status readouts.</p>
+    <div class="typerow"><div class="spec">SPACE GROTESK<br>Display · 600/700</div><div class="samp"><div style="font-family:var(--disp);font-size:32px;font-weight:600;letter-spacing:-.02em">Slow is a flavor.</div></div></div>
+    <div class="typerow"><div class="spec">INTER<br>Body · 400/500</div><div class="samp"><div style="font-size:16px;line-height:1.6;color:var(--text-2)">Some mornings ask for patience. We roasted this batch a few degrees cooler and a few minutes longer — and you can taste it.</div></div></div>
+    <div class="typerow"><div class="spec">JETBRAINS MONO<br>Utility · 400/500</div><div class="samp"><div style="font-family:var(--mono);font-size:13px;color:var(--text-3);letter-spacing:.04em">TODAY · 8:02AM · 412 REACH · AGENT WORKING</div></div></div>
+  </section>
+
+  <!-- 04 — agent core -->
+  <section class="ds-sec">
+    <div class="h"><span class="num">04</span><h2>The Agent Core</h2></div>
+    <p class="lead">A small living mark — not a chatbot avatar — that represents the AI. It lives always-on in the chrome and takes center stage during the studying moment. This is where the design spends its boldness; everything else stays quiet.</p>
+    <div class="coredemo">
+      <div class="cd"><div class="stage"><div class="dcore idle"><div class="ring"></div><div class="nuc"></div></div></div><div class="nm">Idle</div><div class="ds">slow breathing · 3.2s</div></div>
+      <div class="cd"><div class="stage"><div class="dcore"><div class="orbit o1"></div><div class="orbit o2"></div><div class="scan"></div><div class="scan2"></div><div class="nuc"></div></div></div><div class="nm">Working · analyzing</div><div class="ds">rotating scan rings</div></div>
+      <div class="cd"><div class="stage"><div class="dcore done"><div class="orbit o1"></div><div class="orbit o2"></div><div class="scan"></div><div class="nuc"></div></div></div><div class="nm">Done · celebrating</div><div class="ds">settles to green</div></div>
+    </div>
+  </section>
+
+  <!-- 05 — components -->
+  <section class="ds-sec">
+    <div class="h"><span class="num">05</span><h2>Components</h2></div>
+    <p class="lead">Built from the tokens above and shared across every screen via one stylesheet.</p>
+
+    <div class="ds-sub">Buttons</div>
+    <div class="demo-box">
+      <button class="btn btn-primary">Approve &amp; schedule <span class="arr">→</span></button>
+      <button class="btn btn-ghost">Edit</button>
+      <button class="btn-text">skip — set up later</button>
+      <button class="b b-app">Approve</button>
+      <button class="b b-min" style="flex:0 0 auto;padding:9px 16px">Skip</button>
+    </div>
+
+    <div class="ds-sub">Tags, chips &amp; pills</div>
+    <div class="demo-box">
+      <span class="tag plat">Instagram</span>
+      <span class="tag">Carousel</span>
+      <span class="tag time">Mon · 8:00am</span>
+      <span class="chip"><span class="sw" style="background:var(--ember)"></span>Ember #E86A3C</span>
+      <span class="vtag">Warm</span>
+    </div>
+
+    <div class="ds-sub">Inputs &amp; toggle</div>
+    <div class="demo-box" style="flex-direction:column;align-items:stretch;gap:16px">
+      <input class="inp" placeholder="e.g. never claim &quot;best in the world&quot;">
+      <div style="display:flex;align-items:center;gap:12px"><div class="tgl on" onclick="this.classList.toggle('on')"></div><span style="font-size:13px;color:var(--text-2)">Publish confirmations</span></div>
+    </div>
+
+    <div class="ds-sub">Connection tile</div>
+    <div class="compcard">
+      <div class="conn-grid">
+        <button class="conn on"><div class="ico" style="background:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">IG</div><div class="lbl"><b>Instagram</b><small>@ember.coffee</small></div><div class="chk"></div></button>
+        <button class="conn"><div class="ico" style="background:#0077B5">in</div><div class="lbl"><b>LinkedIn</b><small>Connect page</small></div><div class="chk"></div></button>
+      </div>
+    </div>
+
+    <div class="ds-sub">Approval card</div>
+    <div class="appr" style="margin-bottom:16px">
+      <div class="thumb" style="background:linear-gradient(150deg,#2a1206,#6e2a10 60%,#E86A3C)"><div class="k">Behind the roast</div><div class="h">Slow is a flavor.</div></div>
+      <div class="ainfo">
+        <div class="meta"><span class="tag plat">Instagram</span><span class="tag">Carousel</span><span class="tag time">Mon · 8:00am</span></div>
+        <div class="ttl">"Slow is a flavor"</div>
+        <div class="cap">Some mornings ask for patience. We roasted this batch a few degrees cooler and a few minutes longer.</div>
+        <div class="opts-link">Picked the strongest of <span>5 directions</span></div>
+      </div>
+      <div class="aact"><button class="b b-app">Approve &amp; schedule</button><div class="b-row"><button class="b b-min">Edit</button><button class="b b-min">Skip</button></div></div>
+    </div>
+
+    <div class="ds-sub">Activity feed &amp; KPI</div>
+    <div class="grid2" style="margin-bottom:0">
+      <div class="panel">
+        <div class="feed">
+          <div class="fitem"><div class="fi post">↑</div><div class="fb">Published <b>"First light"</b> to Instagram<span class="ft">TODAY · 8:02AM</span></div></div>
+          <div class="fitem"><div class="fi learn">◆</div><div class="fb">Noticed Reels are beating static <b>2.3×</b><span class="ft">TODAY · 7:40AM</span></div></div>
+          <div class="fitem"><div class="fi draft">✎</div><div class="fb">Drafted <b>4 options</b> for Monday<span class="ft">YESTERDAY · 6:15PM</span></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="kpis" style="margin-bottom:0">
+          <div class="kpi"><div class="kv">9.4k</div><div class="kl">Reach</div><div class="kd">↑ 18%</div></div>
+          <div class="kpi"><div class="kv">5.8%</div><div class="kl">Engagement</div><div class="kd">↑ 0.9 pts</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-sub">Post preview (the content layer — ember lives here)</div>
+    <div class="compcard">
+      <div style="max-width:320px">
+        <div class="post-card">
+          <div class="pc-top"><div class="av">E</div><div class="nm">ember.coffee<small>Sponsored · just now</small></div></div>
+          <div class="pc-img"><div class="steam"></div><div class="headline"><div class="k">Behind the roast</div><div class="big">Slow is a<br>flavor.</div><div class="small">This week's single-origin, roasted by hand.</div></div></div>
+          <div class="pc-cap">Some mornings ask for patience.<div class="tags">#ember #singleorigin #slowroast</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-sub">Agent banner &amp; callout</div>
+    <div class="banner" style="margin-bottom:16px">
+      <div class="bi"><div class="n"></div></div>
+      <div class="bt"><b>I drafted your week — 3 posts need your approval.</b><small>Once you approve, I schedule and publish them automatically.</small></div>
+    </div>
+    <div class="callout"><span class="ci">◆</span><p><b>This is how every day works.</b> Approve this and I'll lay out your full content calendar — a month of posts, each with options like these.</p></div>
+  </section>
+
+  <!-- 06 — spacing -->
+  <section class="ds-sec">
+    <div class="h"><span class="num">06</span><h2>Radius, shadow &amp; spacing</h2></div>
+    <p class="lead">Soft but precise. 14px on cards, 10px on controls. Shadows are barely-there in light, gone in dark.</p>
+    <div class="specs">
+      <div class="specbox"><div class="demo"><div style="width:60px;height:40px;background:var(--surface);border:1px solid var(--line);border-radius:14px"></div></div><b>Card radius</b><code>--r · 14px</code></div>
+      <div class="specbox"><div class="demo"><div style="width:60px;height:40px;background:var(--surface);border:1px solid var(--line);border-radius:10px"></div></div><b>Control radius</b><code>--r-sm · 10px</code></div>
+      <div class="specbox"><div class="demo"><div style="width:60px;height:40px;background:var(--raised);border-radius:10px;box-shadow:var(--shadow)"></div></div><b>Card shadow</b><code>--shadow</code></div>
+      <div class="specbox"><div class="demo"><div style="width:60px;height:40px;background:var(--raised);border-radius:10px;box-shadow:var(--shadow-pop)"></div></div><b>Pop shadow</b><code>--shadow-pop</code></div>
+    </div>
+  </section>
+
+  <div style="text-align:center;padding-top:20px;border-top:1px solid var(--line-soft)">
+    <a class="btn btn-primary" href="dashboard.html">Enter the product <span class="arr">→</span></a>
+  </div>
+</div>
+
+<script src="shell.js"></script>
+<script>
+document.getElementById('dsr').innerHTML = '<a class="btn-text" href="dashboard.html">dashboard ↗</a>' + themeToggleHTML();
+syncThemeToggle();
+</script>
+</body>
+</html>

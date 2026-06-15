@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstantDesign — Brand Brain</title>
+<script>(function(){try{var t=localStorage.getItem('id-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.bb-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:26px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--raised);box-shadow:var(--shadow)}
+.bb-head .bcore{width:46px;height:46px;flex:0 0 46px;position:relative;display:grid;place-items:center}
+.bb-head .bcore .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--agent);opacity:.35}
+.bb-head .bcore .ring2{position:absolute;inset:9px;border-radius:50%;border:1px solid var(--agent);opacity:.2}
+.bb-head .bcore .n{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#aeb6ff,var(--agent) 60%,var(--agent-dim));box-shadow:0 0 16px var(--agent-glow);animation:pulse 1.8s ease-in-out infinite}
+.bb-head .bt{flex:1}
+.bb-head .bt h1{font-family:var(--disp);font-size:20px;font-weight:600;letter-spacing:-.01em}
+.bb-head .bt p{font-size:13px;color:var(--text-2);margin-top:4px;line-height:1.5;max-width:62ch}
+.bb-head .bstat{font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:9px;display:flex;gap:16px;flex-wrap:wrap}
+.bb-head .bstat b{color:var(--good)}
+.prov{font-family:var(--mono);font-size:10px;color:var(--text-3);margin-top:12px;display:flex;align-items:center;gap:6px;letter-spacing:.02em;padding-top:11px;border-top:1px solid var(--line-soft)}
+.prov::before{content:"◆";color:var(--agent);font-size:8px}
+.persona{display:flex;gap:14px;align-items:flex-start}
+.persona .pav{width:48px;height:48px;border-radius:12px;flex:0 0 48px;background:linear-gradient(135deg,#6e2a10,#F2A24B);display:grid;place-items:center;font-family:var(--disp);font-weight:700;color:#fff;font-size:18px}
+.persona .pname{font-family:var(--disp);font-size:15px;font-weight:600}
+.persona .prole{font-size:12px;color:var(--text-3);margin-top:1px}
+.persona .pdesc{font-size:12.5px;color:var(--text-2);line-height:1.55;margin-top:10px}
+.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.minitag{font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--text-2)}
+.angle{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.angle:last-child{border:0}
+.angle .arank{font-family:var(--mono);font-size:11px;color:var(--agent-ink);flex:0 0 24px;font-weight:600}
+.angle .abody b{font-size:13px;font-weight:500;display:block}
+.angle .abody small{font-size:11.5px;color:var(--text-3);line-height:1.4;display:block;margin-top:2px}
+.angle .ascore{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--good);flex-shrink:0;align-self:center}
+.compset{display:flex;flex-direction:column;gap:11px}
+.comprow{display:flex;align-items:center;gap:11px;font-size:12.5px}
+.comprow .cdot{width:9px;height:9px;border-radius:3px;flex:0 0 9px}
+.comprow .cn{flex:1}.comprow .cn small{color:var(--text-3);font-size:11px}
+.comprow .cv{font-family:var(--mono);font-size:10.5px;color:var(--text-3)}
+.dd-list{display:flex;flex-direction:column;gap:9px}
+.ddi{display:flex;gap:9px;font-size:12.5px;line-height:1.45;align-items:flex-start}
+.ddi .di{flex:0 0 16px;font-size:11px;margin-top:1px}
+.ddi.do .di{color:var(--good)}.ddi.dont .di{color:var(--warn)}
+.span2{grid-column:1/-1}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="sidebar"></aside>
+
+  <main class="main" data-screen-label="Brand Brain">
+    <div class="topbar">
+      <div class="tb-l"><div class="hi">Brand Brain</div><div class="date">EMBER COFFEE · LAST REFINED 2H AGO</div></div>
+      <div class="tb-r" id="tbr"></div>
+    </div>
+
+    <div class="content">
+      <div class="bb-head">
+        <div class="bcore"><div class="ring"></div><div class="ring2"></div><div class="n"></div></div>
+        <div class="bt">
+          <h1>Everything I know about Ember Coffee.</h1>
+          <p>This is the context behind every post I make — your look, your voice, who you're talking to, and what makes them buy. It's alive: I refine it from every post you approve, every sale on Shopify, and every comment your audience leaves.</p>
+          <div class="bstat"><span><b>1,406</b> signals learned</span><span><b>312</b> posts analyzed</span><span><b>18</b> products synced</span><span><b>94%</b> confidence</span></div>
+        </div>
+        <a class="b b-ghost" href="connections.html">Re-scan sources</a>
+      </div>
+
+      <div class="sec-h"><h2>Identity &amp; design</h2></div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><div class="ttl"><span class="dot"></span>Color system</div><button class="edit">Edit</button></div>
+          <div class="swatches"><div class="sw-lg" style="background:#E86A3C"><span>#E86A3C</span></div><div class="sw-lg" style="background:#F2A24B"><span>#F2A24B</span></div><div class="sw-lg" style="background:#2A1206"><span>#2A1206</span></div><div class="sw-lg" style="background:#F4EDE3"><span style="color:#000">#F4EDE3</span></div></div>
+          <div class="prov">Ember orange · warm + earthy · extracted from logo &amp; feed</div>
+        </div>
+        <div class="card"><div class="card-h"><div class="ttl"><span class="dot"></span>Typography</div><button class="edit">Edit</button></div>
+          <div class="type-spec"><div class="row"><div><div class="big">Söhne</div><span style="font-size:11px;color:var(--text-3)">Display · headlines</span></div><div class="v">700 / 600</div></div><div class="row"><div class="n">Inter — body &amp; captions</div><div class="v">400 / 500</div></div></div>
+          <div class="prov">Detected on ember.coffee · matched to closest licensed pair</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><div class="card-h"><div class="ttl"><span class="dot"></span>Voice &amp; tone</div><button class="edit">Edit</button></div>
+          <div class="voice-tags"><span class="vtag">Warm</span><span class="vtag">Unpretentious</span><span class="vtag">Crafted</span><span class="vtag">Lightly witty</span></div>
+          <div class="voice-ex"><em>How you sound</em>"Pulled this morning's batch a little slower. Worth it. ☕"</div>
+          <div class="prov">Modeled from your 312 highest-engagement captions</div>
+        </div>
+        <div class="card"><div class="card-h"><div class="ttl"><span class="dot"></span>Content pillars</div><button class="edit">Edit</button></div>
+          <div class="pillars">
+            <div class="pillar"><span class="nm">Behind the roast</span><div class="bar" style="width:38%"></div><span class="pc">32%</span></div>
+            <div class="pillar"><span class="nm">Product &amp; launches</span><div class="bar" style="width:30%;background:var(--ember-2)"></div><span class="pc">26%</span></div>
+            <div class="pillar"><span class="nm">Cafe culture</span><div class="bar" style="width:26%;background:#C9532E"></div><span class="pc">24%</span></div>
+            <div class="pillar"><span class="nm">Brew education</span><div class="bar" style="width:20%;background:#8A5A3A"></div><span class="pc">18%</span></div>
+          </div>
+          <div class="prov">Clustered from what you post + what performs best</div>
+        </div>
+      </div>
+
+      <div class="sec-h" style="margin-top:30px"><h2>Audience &amp; strategy</h2><span class="ct agent">the moat</span></div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><div class="ttl"><span class="dot"></span>Who you're talking to</div><button class="edit">Edit</button></div>
+          <div class="persona">
+            <div class="pav">R</div>
+            <div>
+              <div class="pname">"Ritual Riley"</div>
+              <div class="prole">28–42 · urban · home-brew curious</div>
+              <div class="pdesc">Cares about provenance and craft over convenience. Reads the label. Follows roasters, not chains. Will pay more for a story they trust — and quietly judges burnt espresso.</div>
+            </div>
+          </div>
+          <div class="tagrow"><span class="minitag">values craft</span><span class="minitag">early riser</span><span class="minitag">subscribes, not one-offs</span><span class="minitag">mobile-first</span></div>
+          <div class="prov">Inferred from follower overlap, buyer data &amp; comment themes</div>
+        </div>
+        <div class="card"><div class="card-h"><div class="ttl"><span class="dot"></span>Marketing angles that land</div><button class="edit">Edit</button></div>
+          <div>
+            <div class="angle"><span class="arank">01</span><div class="abody"><b>Process &amp; patience</b><small>"Slow roast" framing — your audience rewards craft cues</small></div><span class="ascore">+2.4× saves</span></div>
+            <div class="angle"><span class="arank">02</span><div class="abody"><b>Subscription convenience</b><small>"Never run out" — top converter for new buyers</small></div><span class="ascore">+38% CTR</span></div>
+            <div class="angle"><span class="arank">03</span><div class="abody"><b>Maker / origin stories</b><small>Faces &amp; farms build trust faster than product shots</small></div><span class="ascore">+1.9× reach</span></div>
+          </div>
+          <div class="prov">Ranked by what actually drove saves, clicks &amp; sales</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><div class="card-h"><div class="ttl"><span class="dot"></span>Where you sit in the market</div><button class="edit">Edit</button></div>
+          <div class="compset">
+            <div class="comprow"><span class="cdot" style="background:var(--ember)"></span><span class="cn"><b>Ember Coffee</b> <small>· you</small></span><span class="cv">craft · mid-premium</span></div>
+            <div class="comprow"><span class="cdot" style="background:var(--text-3)"></span><span class="cn">Big-chain roasters</span><span class="cv">scale · value</span></div>
+            <div class="comprow"><span class="cdot" style="background:var(--text-3)"></span><span class="cn">Specialty micro-roasters</span><span class="cv">artisan · premium</span></div>
+          </div>
+          <div class="posrow" style="margin-top:16px"><div class="plabel"><span>Value</span><span>Premium</span></div><div class="postrack"><div class="pdot" style="left:68%"></div></div><div class="posread">Your edge: <b>craft credibility at an everyday price</b> — lean into it</div></div>
+          <div class="prov">Triangulated from pricing, language &amp; positioning peers</div>
+        </div>
+        <div class="card"><div class="card-h"><div class="ttl"><span class="dot"></span>Guardrails — do &amp; don't</div><button class="edit">Edit</button></div>
+          <div class="dd-list">
+            <div class="ddi do"><span class="di">✓</span><div>Lead with sensory, process-driven language</div></div>
+            <div class="ddi do"><span class="di">✓</span><div>Credit the farm &amp; the roaster by name</div></div>
+            <div class="ddi dont"><span class="di">✕</span><div>Never claim "best in the world" or superlatives</div></div>
+            <div class="ddi dont"><span class="di">✕</span><div>Avoid the word "cheap" — say "everyday"</div></div>
+            <div class="ddi dont"><span class="di">✕</span><div>No politics, no trend-jacking tragedies</div></div>
+          </div>
+          <div class="prov">Half learned from your edits, half set by you</div>
+        </div>
+      </div>
+
+      <div class="sec-h" style="margin-top:30px"><h2>Catalog &amp; cadence</h2></div>
+      <div class="grid2">
+        <div class="card"><div class="card-h"><div class="ttl"><span class="dot"></span>Products &amp; positioning</div><button class="edit">Edit</button></div>
+          <div class="prod-list">
+            <div class="prod"><div class="pthumb" style="background:linear-gradient(135deg,#3a1808,#E86A3C)"></div><span class="pn">Single-Origin Subscription</span><span class="pbadge">top seller</span><span class="pp">$24</span></div>
+            <div class="prod"><div class="pthumb" style="background:linear-gradient(135deg,#2A1206,#C9532E)"></div><span class="pn">House Blend · 250g</span><span class="pp">$16</span></div>
+            <div class="prod"><div class="pthumb" style="background:linear-gradient(135deg,#6e2a10,#F2A24B)"></div><span class="pn">Ember Ceramic Mug</span><span class="pp">$18</span></div>
+          </div>
+          <div class="prov">Synced live from Shopify · 18 products · updates hourly</div>
+        </div>
+        <div class="card"><div class="card-h"><div class="ttl"><span class="dot"></span>Posting cadence</div><button class="edit">Edit</button></div>
+          <div class="cadence"><div class="big-n">4<small> / week</small></div><div class="week"><div class="d on">M</div><div class="d">T</div><div class="d on">W</div><div class="d">T</div><div class="d on">F</div><div class="d on">S</div><div class="d">S</div></div></div>
+          <div class="posread" style="margin-top:18px">Best window <b style="color:var(--text-2)">8–9am</b> · from your top-performing posts</div>
+          <div class="prov">Tuned to when your audience is actually awake &amp; buying</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="shell.js"></script>
+<script>
+IDBoot('brand');
+document.getElementById('tbr').innerHTML = themeToggleHTML() + '<div class="avatar">M</div>';
+syncThemeToggle();
+document.querySelectorAll('.edit').forEach(function(b){ b.onclick=function(){ b.textContent='Saved ✓'; setTimeout(function(){b.textContent='Edit';},1200); }; });
+</script>
+</body>
+</html>

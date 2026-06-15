@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstantDesign — Composer</title>
+<script>(function(){try{var t=localStorage.getItem('id-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.comp{display:grid;grid-template-columns:248px 360px 1fr;gap:24px;align-items:start}
+.col-h{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
+.dir{display:flex;align-items:center;gap:12px;padding:11px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);transition:.16s;cursor:pointer;margin-bottom:9px}
+.dir:hover{background:var(--hover)}
+.dir.on{border-color:var(--ember);background:var(--ember-soft)}
+.dir .dt{width:40px;height:40px;border-radius:9px;flex:0 0 40px}
+.dir .db{flex:1;min-width:0}.dir .db b{font-size:12.5px;font-weight:500;display:block;line-height:1.2}.dir .db small{font-size:11px;color:var(--text-3)}
+.dir .dtag{font-family:var(--mono);font-size:9px;padding:3px 7px;border-radius:5px;background:var(--bg);border:1px solid var(--line);color:var(--text-3)}
+.dir.on .dtag{border-color:var(--ember);color:var(--ember)}
+.regen{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:1px dashed var(--line);border-radius:var(--r-sm);font-family:var(--mono);font-size:11px;color:var(--text-3);transition:.16s;margin-top:4px}
+.regen:hover{border-color:var(--agent-bd);color:var(--agent-ink);background:var(--agent-soft)}
+
+.capedit{margin-top:16px}
+.capedit label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--text-3);text-transform:uppercase;margin-bottom:8px}
+.metafields{display:flex;gap:10px;margin-top:14px}
+.metafields .mf{flex:1}
+.mf label{display:block;font-family:var(--mono);font-size:10px;color:var(--text-3);text-transform:uppercase;margin-bottom:6px}
+.mf .sel{width:100%;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);font-size:13px;color:var(--text);font-family:var(--body)}
+
+.rationale{border:1px solid var(--agent-bd);background:var(--agent-soft);border-radius:var(--r);padding:18px;margin-bottom:18px}
+.rationale .rh{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.rationale .rh .rc{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center}
+.rationale .rh .rc .n{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#aeb6ff,var(--agent) 60%,var(--agent-dim));box-shadow:0 0 12px var(--agent-glow);animation:pulse 1.8s ease-in-out infinite}
+.rationale .rh b{font-family:var(--disp);font-size:14px;font-weight:600}
+.rationale .rbody{font-size:13px;color:var(--text);line-height:1.6}
+.rationale .rbody b{font-weight:600;color:var(--agent-ink)}
+.rwhy{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.rwhy .w{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--text-2);line-height:1.45}
+.rwhy .w .wi{flex:0 0 15px;color:var(--agent);font-size:10px;margin-top:2px}
+.rwhy .w a{color:var(--agent-ink);text-decoration:underline;text-underline-offset:2px}
+.schedrow{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--raised);margin-bottom:14px;box-shadow:var(--shadow)}
+.schedrow .si{width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:var(--agent-soft);border:1px solid var(--agent-bd);display:grid;place-items:center;color:var(--agent)}
+.schedrow .sb b{font-size:13px;font-weight:500;display:block}.schedrow .sb small{font-family:var(--mono);font-size:10.5px;color:var(--text-3)}
+.schedrow .change{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--text-3);cursor:pointer}.schedrow .change:hover{color:var(--text-2)}
+.approvebar{display:flex;gap:10px}
+.schedopt{font-family:var(--mono);font-size:11px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--text-2);background:var(--surface);transition:.14s}
+.schedopt:hover{border-color:var(--agent-bd);color:var(--agent-ink);background:var(--agent-soft)}
+.schedopt.on{border-color:var(--agent);background:var(--agent-soft);color:var(--agent-ink);font-weight:500}
+@media(max-width:1100px){.comp{grid-template-columns:1fr}.post-card{max-width:360px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="sidebar"></aside>
+
+  <main class="main" data-screen-label="Composer">
+    <div class="topbar">
+      <div class="tb-l"><div class="hi">Compose</div><div class="date">MON · 8:00AM · INSTAGRAM CAROUSEL</div></div>
+      <div class="tb-r" id="tbr"></div>
+    </div>
+
+    <div class="content">
+      <a class="btn-text" href="dashboard.html" style="display:inline-block;margin-bottom:16px">← back to approvals</a>
+
+      <div class="comp">
+        <!-- directions -->
+        <div>
+          <div class="col-h" id="dirCount">5 directions for this slot</div>
+          <div id="dirlist"></div>
+          <button class="regen" onclick="this.textContent='✦ generating 5 more…';">✦ regenerate directions</button>
+        </div>
+
+        <!-- preview + editor -->
+        <div>
+          <div class="col-h">Live preview</div>
+          <div class="post-card">
+            <div class="pc-top"><div class="av">E</div><div class="nm">ember.coffee<small id="pcMeta">Sponsored · just now</small></div></div>
+            <div class="pc-img" id="pcImg"><div class="steam"></div><div class="headline"><div class="k" id="pcK">Behind the roast</div><div class="big" id="pcBig">Slow is a<br>flavor.</div><div class="small" id="pcSmall">This week's single-origin, roasted by hand.</div></div></div>
+            <div class="pc-cap" id="pcCap">Some mornings ask for patience. We roasted this batch a few degrees cooler and a few minutes longer — and you can taste it.<div class="tags">#ember #singleorigin #slowroast</div></div>
+          </div>
+
+          <div class="capedit">
+            <label>Caption <span id="capcount">186 / 2,200</span></label>
+            <textarea class="inp" id="capInput" oninput="syncCap()">Some mornings ask for patience. We roasted this batch a few degrees cooler and a few minutes longer — and you can taste it.
+
+#ember #singleorigin #slowroast</textarea>
+          </div>
+          <div class="metafields">
+            <div class="mf"><label>Platform</label><select class="sel"><option>Instagram</option><option>Instagram + X</option><option>X / Twitter</option></select></div>
+            <div class="mf"><label>Format</label><select class="sel" id="fmtSel"><option>Carousel</option><option>Reel</option><option>Static</option><option>Thread</option></select></div>
+          </div>
+        </div>
+
+        <!-- agent rationale + schedule + approve -->
+        <div>
+          <div class="col-h">Why I chose this</div>
+          <div class="rationale">
+            <div class="rh"><div class="rc"><div class="n"></div></div><b id="ratTitle">"Slow is a flavor"</b></div>
+            <div class="rbody" id="ratBody">This leads with <b>process &amp; patience</b> — your #1 marketing angle, the one that earns 2.4× more saves. The slow-roast story matches your <b>craft-forward</b> positioning without claiming superlatives.</div>
+            <div class="rwhy" id="ratWhy">
+              <div class="w"><span class="wi">◆</span><div>Pulls your top angle from <a href="brand-brain.html">Brand Brain</a></div></div>
+              <div class="w"><span class="wi">◆</span><div>Voice matches your warm, unpretentious tone</div></div>
+              <div class="w"><span class="wi">◆</span><div>Carousel format — your highest-saving on Mondays</div></div>
+            </div>
+          </div>
+
+          <div class="schedrow">
+            <div class="si">⧗</div>
+            <div class="sb"><b id="schedWhen">Monday, Jun 16 · 8:00 AM</b><small id="schedNote">YOUR BEST WINDOW · FROM BRAND BRAIN</small></div>
+            <span class="change" onclick="toggleSched()">change</span>
+          </div>
+          <div id="schedOpts" style="display:none;gap:8px;margin:-6px 0 14px;flex-wrap:wrap">
+            <button class="schedopt" onclick="setSched(this,'Monday, Jun 16 · 8:00 AM','YOUR BEST WINDOW · FROM BRAND BRAIN')">Mon 8:00 AM</button>
+            <button class="schedopt" onclick="setSched(this,'Monday, Jun 16 · 12:30 PM','LUNCH PEAK · 2ND-BEST WINDOW')">Mon 12:30 PM</button>
+            <button class="schedopt" onclick="setSched(this,'Tuesday, Jun 17 · 8:00 AM','NEXT MORNING SLOT')">Tue 8:00 AM</button>
+            <button class="schedopt" onclick="setSched(this,'Saturday, Jun 21 · 10:00 AM','WEEKEND REACH')">Sat 10:00 AM</button>
+          </div>
+
+          <div class="approvebar">
+            <button class="btn btn-primary" style="flex:1" onclick="approvePost(this)">Approve &amp; schedule <span class="arr">→</span></button>
+            <button class="btn btn-ghost" onclick="skipPost()">Skip</button>
+          </div>
+          <p style="font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:12px;line-height:1.5;text-align:center">Once approved, I publish automatically at the scheduled time. You'll never have to touch it again.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="state.js"></script>
+<script src="shell.js"></script>
+<script>
+IDBoot('calendar');
+document.getElementById('tbr').innerHTML = themeToggleHTML() + '<div class="avatar">M</div>';
+syncThemeToggle();
+
+const params = new URLSearchParams(location.search);
+const postId = params.get('id') || 'p1';
+const post = IDState.post(postId) || IDState.posts()[0];
+const DIRS = post.directions;
+let sel = post.sel || 0;
+
+const DAYFULL = {Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+function prettyTime(t){ return t.replace('am',' AM').replace('pm',' PM'); }
+let chosen = {date:post.date, time:post.time, day:post.day};
+
+document.getElementById('dirCount').textContent = DIRS.length + ' directions for this slot';
+document.querySelector('.tb-l .date').textContent = (post.day+' · '+post.time+' · '+post.plat+' '+post.format).toUpperCase();
+
+function renderDirs(){
+  document.getElementById('dirlist').innerHTML = DIRS.map(function(d,i){
+    return '<div class="dir'+(i===sel?' on':'')+'" onclick="pick('+i+')">'+
+      '<div class="dt" style="background:'+d.grad+'"></div>'+
+      '<div class="db"><b>'+d.title+'</b><small>'+d.sub+'</small></div>'+
+      '<span class="dtag">'+(i===sel?'selected':d.tag)+'</span></div>';
+  }).join('');
+}
+function pick(i){
+  sel=i; IDState.setSelection(post.id, i); renderDirs();
+  var d=DIRS[i];
+  document.getElementById('pcImg').style.background=d.grad;
+  document.getElementById('pcK').textContent=d.k;
+  document.getElementById('pcBig').innerHTML=d.big;
+  document.getElementById('pcSmall').textContent=d.small;
+  document.getElementById('capInput').value=d.cap;
+  document.getElementById('ratTitle').textContent=d.title;
+  document.getElementById('ratBody').innerHTML=d.why;
+  document.getElementById('ratWhy').innerHTML=d.bullets.map(function(b){return '<div class="w"><span class="wi">◆</span><div>'+b+'</div></div>';}).join('');
+  document.getElementById('fmtSel').value = d.tag.charAt(0).toUpperCase()+d.tag.slice(1);
+  syncCap();
+}
+function syncCap(){
+  var v=document.getElementById('capInput').value;
+  document.getElementById('capcount').textContent=v.length+' / 2,200';
+  var parts=v.split(/\n\s*\n/);
+  var body=parts[0]||'';
+  var tags=(parts[1]||'').trim();
+  document.getElementById('pcCap').innerHTML = body.replace(/\n/g,'<br>') + (tags?'<div class="tags">'+tags+'</div>':'');
+}
+
+function buildSched(){
+  document.getElementById('schedWhen').textContent = DAYFULL[post.day]+', '+post.date+' · '+prettyTime(post.time);
+  document.getElementById('schedNote').textContent = 'YOUR BEST WINDOW · FROM BRAND BRAIN';
+  var opts = [
+    {l:post.day+' '+prettyTime(post.time), d:post.date, t:post.time, day:post.day, note:'YOUR BEST WINDOW · FROM BRAND BRAIN'},
+    {l:post.day+' 12:30 PM', d:post.date, t:'12:30pm', day:post.day, note:'LUNCH PEAK · 2ND-BEST WINDOW'},
+    {l:'Sat 10:00 AM', d:'Jun 21', t:'10:00am', day:'Sat', note:'WEEKEND REACH'},
+  ];
+  document.getElementById('schedOpts').innerHTML = opts.map(function(o,i){
+    return '<button class="schedopt'+(i===0?' on':'')+'" onclick="setSched(this,\''+DAYFULL[o.day]+', '+o.d+' · '+prettyTime(o.t)+'\',\''+o.note+'\',\''+o.d+'\',\''+o.t+'\',\''+o.day+'\')">'+o.l+'</button>';
+  }).join('');
+}
+function toggleSched(){
+  var el=document.getElementById('schedOpts');
+  el.style.display = el.style.display==='flex' ? 'none' : 'flex';
+}
+function setSched(btn,when,note,d,t,day){
+  document.querySelectorAll('.schedopt').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  document.getElementById('schedWhen').textContent=when;
+  document.getElementById('schedNote').textContent=note;
+  chosen={date:d,time:t,day:day};
+  setTimeout(function(){document.getElementById('schedOpts').style.display='none';},250);
+}
+
+function approvePost(b){
+  IDState.setSelection(post.id, sel);
+  IDState.approve(post.id, {when:chosen});
+  b.innerHTML='Scheduled ✓'; b.style.background='var(--good)';
+  setTimeout(function(){ location.href='dashboard.html'; },700);
+}
+function skipPost(){ IDState.skip(post.id); location.href='dashboard.html'; }
+
+renderDirs(); pick(sel); buildSched();
+</script>
+</body>
+</html>

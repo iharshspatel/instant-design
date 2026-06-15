@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstantDesign — Performance</title>
+<script>(function(){try{var t=localStorage.getItem('id-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.statbig{padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--raised);box-shadow:var(--shadow)}
+.statbig .sl{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.statbig .sv{font-family:var(--disp);font-size:30px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.statbig .sd{font-family:var(--mono);font-size:10.5px;margin-top:6px;color:var(--good)}
+.statbig .sd.dn{color:var(--warn)}
+.chart-wrap{padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--raised);box-shadow:var(--shadow);margin-bottom:20px}
+.chart{height:200px;display:flex;align-items:flex-end;gap:10px;padding-top:14px}
+.cbar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.cbar .fill{width:100%;max-width:38px;background:linear-gradient(180deg,var(--agent),var(--agent-dim));border-radius:6px 6px 0 0;transition:height .6s cubic-bezier(.2,.7,.2,1)}
+.cbar .fill.peak{background:linear-gradient(180deg,var(--agent),var(--agent))}
+.cbar .cl{font-family:var(--mono);font-size:10px;color:var(--text-3)}
+.cbar .cval{font-family:var(--mono);font-size:10px;color:var(--text-2);font-weight:500}
+.toplist{display:flex;flex-direction:column;gap:10px}
+.toprow{display:grid;grid-template-columns:46px 1fr auto;gap:13px;align-items:center;padding:12px;border:1px solid var(--line-soft);border-radius:var(--r-sm);background:var(--surface);transition:.15s;cursor:pointer}
+.toprow:hover{background:var(--hover)}
+.toprow .tt{width:46px;height:46px;border-radius:9px}
+.toprow .tb b{font-size:13px;font-weight:500;display:block}.toprow .tb small{font-family:var(--mono);font-size:10.5px;color:var(--text-3)}
+.toprow .tm{display:flex;gap:18px;text-align:right}
+.toprow .tm div{font-family:var(--mono)}.toprow .tm .mv{font-size:14px;font-weight:600;color:var(--text)}.toprow .tm .ml{font-size:9px;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em}
+.insight{display:flex;gap:13px;padding:14px;border:1px solid var(--agent-bd);background:var(--agent-soft);border-radius:var(--r);margin-bottom:11px}
+.insight .ii{width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:var(--raised);border:1px solid var(--agent-bd);display:grid;place-items:center;color:var(--agent);font-size:13px}
+.insight .ib b{font-size:13.5px;font-weight:600;display:block;margin-bottom:3px}
+.insight .ib p{font-size:12.5px;color:var(--text-2);line-height:1.5}
+.insight .ib .act{font-family:var(--mono);font-size:10px;color:var(--agent-ink);margin-top:7px;display:inline-block;background:var(--raised);border:1px solid var(--agent-bd);padding:3px 8px;border-radius:6px}
+.pillbar{display:flex;flex-direction:column;gap:13px}
+.pillbar .pr{display:flex;align-items:center;gap:12px}
+.pillbar .pr .pn{font-size:12.5px;flex:0 0 130px}
+.pillbar .pr .track{flex:1;height:8px;background:var(--surface);border-radius:99px;overflow:hidden}
+.pillbar .pr .track .f{height:100%;border-radius:99px}
+.pillbar .pr .pv{font-family:var(--mono);font-size:11px;color:var(--text-2);flex:0 0 60px;text-align:right}
+@media(max-width:1100px){.statgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="sidebar"></aside>
+
+  <main class="main" data-screen-label="Performance">
+    <div class="topbar">
+      <div class="tb-l"><div class="hi">Performance</div><div class="date">LAST 30 DAYS · ALL CHANNELS</div></div>
+      <div class="tb-r" id="tbr"></div>
+    </div>
+
+    <div class="content">
+      <div class="banner">
+        <div class="bi"><div class="n"></div></div>
+        <div class="bt"><b>Strong month — reach is up 18% and your subscription drove 9 new sign-ups.</b><small>I've already shifted next week toward what's working. Here's the read.</small></div>
+      </div>
+
+      <div class="statgrid">
+        <div class="statbig"><div class="sl">Total reach</div><div class="sv">38.2k</div><div class="sd">↑ 18% vs last month</div></div>
+        <div class="statbig"><div class="sl">Engagement rate</div><div class="sv">5.8%</div><div class="sd">↑ 0.9 pts · above benchmark</div></div>
+        <div class="statbig"><div class="sl">New followers</div><div class="sv">+512</div><div class="sd">↑ best month yet</div></div>
+        <div class="statbig"><div class="sl">Attributed sales</div><div class="sv">$2,140</div><div class="sd">↑ 9 subscriptions</div></div>
+      </div>
+
+      <div class="sec-h"><h2>Reach over time</h2><span class="all">weekly</span></div>
+      <div class="chart-wrap">
+        <div class="chart" id="chart">
+          <div class="cbar"><span class="cval">4.1k</span><div class="fill" style="height:42%"></div><span class="cl">W20</span></div>
+          <div class="cbar"><span class="cval">5.3k</span><div class="fill" style="height:54%"></div><span class="cl">W21</span></div>
+          <div class="cbar"><span class="cval">4.8k</span><div class="fill" style="height:48%"></div><span class="cl">W22</span></div>
+          <div class="cbar"><span class="cval">7.2k</span><div class="fill" style="height:74%"></div><span class="cl">W23</span></div>
+          <div class="cbar"><span class="cval">9.4k</span><div class="fill peak" style="height:96%"></div><span class="cl">W24</span></div>
+        </div>
+      </div>
+
+      <div class="cols" style="margin-top:30px">
+        <div>
+          <div class="sec-h"><h2>Top posts</h2><span class="ct">this month</span></div>
+          <div class="toplist">
+            <div class="toprow" onclick="location.href='composer.html'">
+              <div class="tt" style="background:linear-gradient(135deg,#2a1206,#E86A3C)"></div>
+              <div class="tb"><b>"Slow is a flavor"</b><small>BEHIND THE ROAST · CAROUSEL · IG</small></div>
+              <div class="tm"><div><div class="mv">3.1k</div><div class="ml">reach</div></div><div><div class="mv">412</div><div class="ml">saves</div></div></div>
+            </div>
+            <div class="toprow" onclick="location.href='composer.html'">
+              <div class="tt" style="background:linear-gradient(135deg,#3a1808,#F2A24B)"></div>
+              <div class="tb"><b>Meet the maker</b><small>CAFE CULTURE · REEL · IG</small></div>
+              <div class="tm"><div><div class="mv">2.8k</div><div class="ml">reach</div></div><div><div class="mv">7.1%</div><div class="ml">eng</div></div></div>
+            </div>
+            <div class="toprow" onclick="location.href='composer.html'">
+              <div class="tt" style="background:linear-gradient(135deg,#1a0c04,#C9532E)"></div>
+              <div class="tb"><b>The 6am club</b><small>PRODUCT · REEL · IG</small></div>
+              <div class="tm"><div><div class="mv">2.2k</div><div class="ml">reach</div></div><div><div class="mv">6</div><div class="ml">sales</div></div></div>
+            </div>
+            <div class="toprow" onclick="location.href='composer.html'">
+              <div class="tt" style="background:linear-gradient(135deg,#2A1206,#8A5A3A)"></div>
+              <div class="tb"><b>Why coffee tastes flat</b><small>BREW EDUCATION · THREAD · X</small></div>
+              <div class="tm"><div><div class="mv">1.9k</div><div class="ml">reach</div></div><div><div class="mv">88</div><div class="ml">replies</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-h"><h2>What I'm changing</h2><span class="ct agent">auto-applied</span></div>
+          <div class="insight">
+            <div class="ii">◆</div>
+            <div class="ib"><b>Reels beat static 2.3×</b><p>Video is pulling far more reach this month. I'm shifting next week's mix toward motion.</p><span class="act">↳ +2 reels next week</span></div>
+          </div>
+          <div class="insight">
+            <div class="ii">◆</div>
+            <div class="ib"><b>Maker stories convert trust</b><p>Origin &amp; face content out-saves product shots. Leaning into the people behind the roast.</p><span class="act">↳ angle ranked up in Brand Brain</span></div>
+          </div>
+          <div class="insight">
+            <div class="ii">◆</div>
+            <div class="ib"><b>8am is your sweet spot</b><p>Posts in the 8–9am window outperform afternoons by 40%. Holding that schedule.</p><span class="act">↳ cadence locked</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-h" style="margin-top:30px"><h2>Pillar performance</h2></div>
+      <div class="panel">
+        <div class="pillbar">
+          <div class="pr"><span class="pn">Behind the roast</span><div class="track"><div class="f" style="width:92%;background:var(--ember)"></div></div><span class="pv">6.4% eng</span></div>
+          <div class="pr"><span class="pn">Cafe culture</span><div class="track"><div class="f" style="width:78%;background:#C9532E"></div></div><span class="pv">5.9% eng</span></div>
+          <div class="pr"><span class="pn">Product &amp; launches</span><div class="track"><div class="f" style="width:64%;background:var(--ember-2)"></div></div><span class="pv">4.8% eng</span></div>
+          <div class="pr"><span class="pn">Brew education</span><div class="track"><div class="f" style="width:52%;background:#8A5A3A"></div></div><span class="pv">4.1% eng</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="shell.js"></script>
+<script>
+IDBoot('performance');
+document.getElementById('tbr').innerHTML = themeToggleHTML() + '<div class="avatar">M</div>';
+syncThemeToggle();
+</script>
+</body>
+</html>
